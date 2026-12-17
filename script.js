@@ -1,12 +1,12 @@
-// Target: 20 Dec 2026, 00:00 (viewer's local time). Month is 0-based: 11 = December.
-var target = new Date(2026, 11, 20, 0, 0, 0).getTime();
+
+var target = new Date("2026-12-20T00:00:00+05:45").getTime();
 var party = false;
 
 function pad(n){ return String(n).padStart(2, "0"); }
 
 function tick(){
   var diff = target - Date.now();
-  var force = location.hash === "#preview"; // add #preview to the URL to test the birthday screen
+  var force = location.hash === "#preview"; 
   if (diff <= 0 || force){
     if (!party){ party = true; document.body.classList.add("party"); startConfetti(); }
     return;
@@ -21,7 +21,7 @@ window.addEventListener("hashchange", tick);
 setInterval(tick, 1000);
 tick();
 
-// Confetti
+
 var cv = document.getElementById("c"), ctx = cv.getContext("2d"), bits = [], running = false;
 function size(){ cv.width = innerWidth; cv.height = innerHeight; }
 size(); addEventListener("resize", size);
